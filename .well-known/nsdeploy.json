@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "quiettable",
+        "quiettable_assistant"
+      ],
+      "front_man": "quiettable_assistant",
+      "network": "quiettable",
+      "url": "quiettable"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

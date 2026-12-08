@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- QuietTable Assistant — demo page for the Cognizant Open Agentic Web Challenge.
+     Everything on this page is fictional demo data. The live QuietTable app is at
+     https://quiettable-stl.lovable.app/ . This page never touches it, never reads
+     real guest data, and never calls Google Places. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>QuietTable Assistant — demo</title>
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="site.js"></script>
+    <script type="module">
+      import { mountDemoPage } from "./demo.js";
+      mountDemoPage();
+    </script>
+    <style>
+      :root {
+        --qt-bg: oklch(97.6% .008 80);
+        --qt-card: oklch(99.5% .004 80);
+        --qt-fg: oklch(21% .01 50);
+        --qt-primary: oklch(62% .17 35);
+        --qt-border: oklch(89% .015 70);
+        --qt-muted: oklch(48% .02 55);
+        --qt-plum: oklch(38% .08 295);
+      }
+      body { margin: 0 auto; max-width: 1100px; padding: 24px 16px; font: 16px/1.5 system-ui, sans-serif; background: var(--qt-bg); color: var(--qt-fg); }
+      a { color: var(--qt-primary); }
+      h1 { font-size: 2em; margin-bottom: 0; }
+      .tagline { color: var(--qt-muted); margin-top: 4px; }
+      .demo-badge { display: inline-block; background: var(--qt-plum); color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 600; }
+      .card { background: var(--qt-card); border: 1px solid var(--qt-border); border-radius: 16px; padding: 20px; margin: 20px 0; }
+      .card h2 { margin-top: 0; }
+      .muted { color: var(--qt-muted); }
+      label { display: block; margin: 10px 0 4px; font-weight: 600; }
+      input[type="number"] { padding: 8px; border: 1px solid var(--qt-border); border-radius: 8px; font: inherit; width: 120px; }
+      fieldset { border: 1px solid var(--qt-border); border-radius: 8px; margin: 12px 0; }
+      fieldset label { display: inline-block; font-weight: 400; margin: 4px 12px 4px 0; }
+      button { background: var(--qt-primary); color: #fff; border: none; border-radius: 999px; padding: 10px 20px; font: inherit; cursor: pointer; }
+      #demo-match-results { margin-top: 16px; }
+      #demo-match-results ul { padding-left: 20px; }
+      footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>QuietTable <span class="demo-badge">DEMO</span></h1>
+      <p class="tagline">Every friend at the table.</p>
+      <p>QuietTable picks one restaurant a whole friend group can enjoy, without anyone silently compromising on budget or dietary needs. The live app is at <a href="https://quiettable-stl.lovable.app/">quiettable-stl.lovable.app</a>.</p>
+      <p><strong>This page is a demo with fictional data only.</strong> The restaurants, the dinner group, and every budget below are invented for demonstration. Nothing here is a real recommendation, and nothing you type is stored or sent anywhere except to the AI provider you choose for the assistant.</p>
+    </header>
+    <main>
+      <section class="card" aria-labelledby="demo-outing-heading">
+        <h2 id="demo-outing-heading">Demo outing — Friday dinner with friends</h2>
+        <p>4 guests, Friday (demo). Guest names, budgets and dietary needs are fictional demo values. Real guests' limits are never visible to the assistant or to other guests.</p>
+        <h3>Fictional demo restaurants</h3>
+        <ul>
+          <li>Maple Street Diner (demo) — American, $18 per person, vegetarian, gluten-free, 1.2 mi</li>
+          <li>Saffron Corner (demo) — Indian, $22 per person, vegetarian, vegan, halal, 2.4 mi</li>
+          <li>The Green Bowl (demo) — Salad / bowls, $15 per person, vegetarian, vegan, gluten-free, 0.8 mi</li>
+          <li>Harbor &amp; Rye (demo) — Seafood, $32 per person, gluten-free, 3.1 mi</li>
+          <li>Nonna's Table (demo) — Italian, $24 per person, vegetarian, 2.0 mi</li>
+          <li>Tofu House Lane (demo) — Asian, $19 per person, vegetarian, vegan, 4.5 mi</li>
+        </ul>
+      </section>
+
+      <section class="card" aria-labelledby="demo-match-heading">
+        <h2 id="demo-match-heading">Try a demo match</h2>
+        <p class="muted">The same matching the assistant uses. Budgets are menu price per person before tax and tip. QuietTable caps matching at about 6 miles.</p>
+        <form id="demo-match-form">
+          <label for="party_size">Party size</label>
+          <input id="party_size" name="party_size" type="number" min="1" max="12" value="4" required>
+          <label for="max_price_per_person">Budget cap per person (USD)</label>
+          <input id="max_price_per_person" name="max_price_per_person" type="number" min="1" step="1" value="25" required>
+          <fieldset>
+            <legend>Dietary needs every match must satisfy</legend>
+            <label><input type="checkbox" name="dietary" value="vegetarian"> Vegetarian</label>
+            <label><input type="checkbox" name="dietary" value="vegan"> Vegan</label>
+            <label><input type="checkbox" name="dietary" value="gluten-free"> Gluten-free</label>
+            <label><input type="checkbox" name="dietary" value="halal"> Halal</label>
+          </fieldset>
+          <label for="max_distance_miles">How far the group will travel (miles, max 6)</label>
+          <input id="max_distance_miles" name="max_distance_miles" type="number" min="1" max="6" step="0.5" value="6" required>
+          <p><button type="submit">Find demo matches</button></p>
+        </form>
+        <div id="demo-match-results" aria-live="polite"></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask QuietTable</h2>
+        <p>Ask how QuietTable picks a restaurant every friend can enjoy, try a demo match for your group, or ask how it keeps budgets and dietary needs private.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p class="muted">QuietTable Assistant demo for the Cognizant Open Agentic Web Challenge (MVP Profile 0.2). The agent layer on this page is public in its GitHub repository; the QuietTable app itself runs on Lovable Cloud. This site cannot book a table, take a reservation, take payment, or change a real dinner group — those happen on the live QuietTable site.</p>
+    </footer>
+  </body>
+</html>

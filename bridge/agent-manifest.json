@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "quiettable"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
