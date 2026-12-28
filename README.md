@@ -10,8 +10,8 @@ A standalone static site that makes QuietTable an open agentic website under the
 Worldwide Agentic Web MVP Profile 0.2. A visitor can ask the assistant how
 QuietTable picks a restaurant every friend can enjoy, try a demo match for a
 group, and learn how it keeps budgets and dietary needs private. The assistant
-runs in the visitor's browser, uses the visitor's own LLM key (or the hosted
-Otari default), and answers from this site's own data through three read-only
+runs in the visitor's browser, uses the visitor's own LLM key (bring-your-own-key;
+defaults to Mozilla Otari at api.otari.ai once connected), and answers from this site's own data through three read-only
 tools: `get_quiettable_state`, `find_matches`, `explain_privacy`.
 
 Everything on the demo page is fictional demo data, clearly labeled. It never
