@@ -37,7 +37,7 @@ class SiteActions {
   static getQuietTableStateAction() {
     return {
       name: "get_quiettable_state",
-      description: "Read the public facts about QuietTable, how it works, and the fictional demo outing. Call it before answering about QuietTable, the demo group, or the demo restaurants, and again in each turn that needs it. Returns demo data only — never real guest data.",
+      description: "Read the public facts about QuietTable, how it works, and the fictional demo outing. Call it before answering about QuietTable, the demo group, or the demo restaurants, and again in each turn that needs it. Returns demo data only — never real guest data and never any individual guest's budget cap or dietary need.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -65,7 +65,7 @@ class SiteActions {
   static findMatchesAction() {
     return {
       name: "find_matches",
-      description: "Find up to 3 fictional demo restaurants that satisfy every constraint the visitor gave: party size, budget cap per person, dietary needs, and distance within about 6 miles. Call it only when the visitor asks for a match, with the budget cap, dietary needs, party size and distance they gave. If anything is missing, ask for it first. Never widens the budget or drops a dietary need: when nothing fits, it returns an empty list with a reason. Demo data only — never present a demo restaurant as a real recommendation.",
+      description: "Find up to 3 fictional demo restaurants that satisfy every constraint the visitor gave: party size, budget cap per person, dietary needs, and distance up to 6 miles. Call it only when the visitor asks for a match, with the budget cap, dietary needs, party size and distance they gave. If anything is missing, ask for it first. Never widens the budget or drops a dietary need: when nothing fits, it returns an empty list with a reason. Demo data only — never present a demo restaurant as a real recommendation.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -94,7 +94,7 @@ class SiteActions {
             minimum: 1,
             maximum: 6,
             default: 6,
-            description: "How far the group will travel. QuietTable caps matching at about 6 miles.",
+            description: "How far the group will travel. QuietTable matches up to 6 miles.",
           },
         },
         required: ["party_size", "max_price_per_person"],

@@ -17,8 +17,8 @@ tools: `get_quiettable_state`, `find_matches`, `explain_privacy`.
 Everything on the demo page is fictional demo data, clearly labeled. It never
 touches the live QuietTable app, never reads real guest data, and never calls
 Google Places. This site cannot book a table, take a reservation, take payment,
-or change a real dinner group — those happen on the live QuietTable site at
-https://quiettable-stl.lovable.app/.
+or change a real dinner group. Creating and editing real dinner groups
+happens on the live QuietTable site at https://quiettable-stl.lovable.app/.
 
 ## Run it locally
 

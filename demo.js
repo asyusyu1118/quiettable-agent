@@ -65,7 +65,7 @@ export class DemoPage {
       how_it_works: [
         "Host creates an outing and shares one link — no guest ever creates an account.",
         "Each guest privately enters a budget cap, dietary needs, and vetoes.",
-        "QuietTable matches those limits against nearby restaurants and returns 3 every guest can enjoy, within about 6 miles.",
+        "QuietTable matches those limits against nearby restaurants and returns 3 every guest can enjoy, up to 6 miles.",
         "The group sees the matches; the host locks in the winner.",
         "The plan goes out as a calendar invite (.ics) and a copyable final plan.",
       ],
@@ -74,7 +74,7 @@ export class DemoPage {
         group: "Friday dinner with friends",
         guests: 4,
         date: "Friday",
-        note: "Guest names, budgets and dietary needs are fictional demo values. Real guests' limits are never visible to the assistant or to other guests.",
+        note: "Individual budget caps and dietary needs are not included in this state and must not be stated or inferred. Real guests' limits are never visible to the assistant or to other guests.",
       },
       links: {
         live_site: "https://quiettable-stl.lovable.app/",
@@ -106,7 +106,7 @@ export class DemoPage {
     }
     const maxDistance = input.max_distance_miles === undefined ? 6 : input.max_distance_miles;
     if (typeof maxDistance !== "number" || maxDistance < 1 || maxDistance > 6) {
-      return { ok: false, reason: "max_distance_miles must be a number from 1 to 6. QuietTable caps matching at about 6 miles.", field: "max_distance_miles" };
+      return { ok: false, reason: "max_distance_miles must be a number from 1 to 6. QuietTable matches up to 6 miles.", field: "max_distance_miles" };
     }
     const needs = dietary.filter((item) => item !== "none");
     const matches = DEMO_RESTAURANTS.filter((entry) => {
