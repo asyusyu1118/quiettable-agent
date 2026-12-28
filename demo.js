@@ -6,12 +6,12 @@
 // form share one set of rules.
 
 const DEMO_RESTAURANTS = [
-  { id: "maple-street-diner", name: "Maple Street Diner (demo)", cuisine: "American", pricePerPerson: 18, dietary: ["vegetarian", "gluten-free"], distanceMiles: 1.2 },
-  { id: "saffron-corner", name: "Saffron Corner (demo)", cuisine: "Indian", pricePerPerson: 22, dietary: ["vegetarian", "vegan", "halal"], distanceMiles: 2.4 },
-  { id: "the-green-bowl", name: "The Green Bowl (demo)", cuisine: "Salad / bowls", pricePerPerson: 15, dietary: ["vegetarian", "vegan", "gluten-free"], distanceMiles: 0.8 },
-  { id: "harbor-rye", name: "Harbor & Rye (demo)", cuisine: "Seafood", pricePerPerson: 32, dietary: ["gluten-free"], distanceMiles: 3.1 },
-  { id: "nonnas-table", name: "Nonna's Table (demo)", cuisine: "Italian", pricePerPerson: 24, dietary: ["vegetarian"], distanceMiles: 2.0 },
-  { id: "tofu-house-lane", name: "Tofu House Lane (demo)", cuisine: "Asian", pricePerPerson: 19, dietary: ["vegetarian", "vegan"], distanceMiles: 4.5 },
+  { id: "maple-street-diner", name: "Maple Street Diner", cuisine: "American", pricePerPerson: 18, dietary: ["vegetarian", "gluten-free"], distanceMiles: 1.2 },
+  { id: "saffron-corner", name: "Saffron Corner", cuisine: "Indian", pricePerPerson: 22, dietary: ["vegetarian", "vegan", "halal"], distanceMiles: 2.4 },
+  { id: "the-green-bowl", name: "The Green Bowl", cuisine: "Salad / bowls", pricePerPerson: 15, dietary: ["vegetarian", "vegan", "gluten-free"], distanceMiles: 0.8 },
+  { id: "harbor-rye", name: "Harbor & Rye", cuisine: "Seafood", pricePerPerson: 32, dietary: ["gluten-free"], distanceMiles: 3.1 },
+  { id: "nonnas-table", name: "Nonna's Table", cuisine: "Italian", pricePerPerson: 24, dietary: ["vegetarian"], distanceMiles: 2.0 },
+  { id: "tofu-house-lane", name: "Tofu House Lane", cuisine: "Asian", pricePerPerson: 19, dietary: ["vegetarian", "vegan"], distanceMiles: 4.5 },
 ];
 
 const DIETARY_OPTIONS = ["vegetarian", "vegan", "gluten-free", "halal", "none"];
@@ -70,10 +70,10 @@ export class DemoPage {
         "The plan goes out as a calendar invite (.ics) and a copyable final plan.",
       ],
       demo_outing: {
-        label: "DEMO — fictional data only",
-        group: "Friday dinner with friends (demo)",
+        label: "Sample group (fictional data)",
+        group: "Friday dinner with friends",
         guests: 4,
-        date: "Friday (demo)",
+        date: "Friday",
         note: "Guest names, budgets and dietary needs are fictional demo values. Real guests' limits are never visible to the assistant or to other guests.",
       },
       links: {
@@ -134,14 +134,14 @@ export class DemoPage {
       return {
         ok: true,
         matches: [],
-        reason: "No demo restaurant fits those limits. Try a higher budget cap or fewer restrictions.",
-        note: "DEMO data — fictional restaurants for demonstration only, not real recommendations.",
+        reason: "No sample restaurant fits those limits. Try a higher budget cap or fewer restrictions.",
+        note: "Sample data: fictional restaurants, not real recommendations.",
       };
     }
     return {
       ok: true,
       matches: matches,
-      note: "DEMO data — fictional restaurants for demonstration only, not real recommendations.",
+      note: "Sample data: fictional restaurants, not real recommendations.",
     };
   }
 

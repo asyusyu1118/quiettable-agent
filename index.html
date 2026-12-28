@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>QuietTable Assistant — demo</title>
+    <title>QuietTable Assistant</title>
     <link rel="stylesheet" href="assistant.css">
     <script type="module" src="site.js"></script>
     <script type="module">
@@ -39,33 +39,34 @@
       button { background: var(--qt-primary); color: #fff; border: none; border-radius: 999px; padding: 10px 20px; font: inherit; cursor: pointer; }
       #demo-match-results { margin-top: 16px; }
       #demo-match-results ul { padding-left: 20px; }
+      .chip { background: var(--qt-card); color: var(--qt-fg); border: 1px solid var(--qt-border); padding: 8px 14px; margin: 2px 0; }
       footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 16px; }
     </style>
   </head>
   <body>
     <header>
-      <h1>QuietTable <span class="demo-badge">DEMO</span></h1>
+      <h1>QuietTable</h1>
       <p class="tagline">Every friend at the table.</p>
       <p>QuietTable picks one restaurant a whole friend group can enjoy, without anyone silently compromising on budget or dietary needs. The live app is at <a href="https://quiettable-stl.lovable.app/">quiettable-stl.lovable.app</a>.</p>
-      <p><strong>This page is a demo with fictional data only.</strong> The restaurants, the dinner group, and every budget below are invented for demonstration. Nothing here is a real recommendation, and nothing you type is stored or sent anywhere except to the AI provider you choose for the assistant.</p>
+      <p class="muted">Sample data on this page is fictional, so you can try the flow safely. Nothing you type is stored or sent anywhere except to the AI provider you choose for the assistant.</p>
     </header>
     <main>
       <section class="card" aria-labelledby="demo-outing-heading">
-        <h2 id="demo-outing-heading">Demo outing — Friday dinner with friends</h2>
-        <p>4 guests, Friday (demo). Guest names, budgets and dietary needs are fictional demo values. Real guests' limits are never visible to the assistant or to other guests.</p>
-        <h3>Fictional demo restaurants</h3>
+        <h2 id="demo-outing-heading">Friday dinner with friends</h2>
+        <p>4 guests. Each guest sets a private budget cap and dietary needs; other guests never see who set which limit, only the restaurants that work for everyone.</p>
+        <h3>Sample restaurants</h3>
         <ul>
-          <li>Maple Street Diner (demo) — American, $18 per person, vegetarian, gluten-free, 1.2 mi</li>
-          <li>Saffron Corner (demo) — Indian, $22 per person, vegetarian, vegan, halal, 2.4 mi</li>
-          <li>The Green Bowl (demo) — Salad / bowls, $15 per person, vegetarian, vegan, gluten-free, 0.8 mi</li>
-          <li>Harbor &amp; Rye (demo) — Seafood, $32 per person, gluten-free, 3.1 mi</li>
-          <li>Nonna's Table (demo) — Italian, $24 per person, vegetarian, 2.0 mi</li>
-          <li>Tofu House Lane (demo) — Asian, $19 per person, vegetarian, vegan, 4.5 mi</li>
+          <li>Maple Street Diner — American, $18 per person, vegetarian, gluten-free, 1.2 mi</li>
+          <li>Saffron Corner — Indian, $22 per person, vegetarian, vegan, halal, 2.4 mi</li>
+          <li>The Green Bowl — Salad / bowls, $15 per person, vegetarian, vegan, gluten-free, 0.8 mi</li>
+          <li>Harbor &amp; Rye — Seafood, $32 per person, gluten-free, 3.1 mi</li>
+          <li>Nonna's Table — Italian, $24 per person, vegetarian, 2.0 mi</li>
+          <li>Tofu House Lane — Asian, $19 per person, vegetarian, vegan, 4.5 mi</li>
         </ul>
       </section>
 
       <section class="card" aria-labelledby="demo-match-heading">
-        <h2 id="demo-match-heading">Try a demo match</h2>
+        <h2 id="demo-match-heading">Try a match — no key needed</h2>
         <p class="muted">The same matching the assistant uses. Budgets are menu price per person before tax and tip. QuietTable caps matching at about 6 miles.</p>
         <form id="demo-match-form">
           <label for="party_size">Party size</label>
@@ -81,16 +82,22 @@
           </fieldset>
           <label for="max_distance_miles">How far the group will travel (miles, max 6)</label>
           <input id="max_distance_miles" name="max_distance_miles" type="number" min="1" max="6" step="0.5" value="6" required>
-          <p><button type="submit">Find demo matches</button></p>
+          <p><button type="submit">Find matches</button></p>
         </form>
         <div id="demo-match-results" aria-live="polite"></div>
       </section>
 
+      <section class="card" aria-labelledby="boundary-heading">
+        <h2 id="boundary-heading">Private by design, callable by other agents</h2>
+        <p>QuietTable publishes an <a href="agent-manifest.json">agent manifest</a> with three read-only tools (<code>get_quiettable_state</code>, <code>find_matches</code>, <code>explain_privacy</code>), so an external travel or scheduling agent can ask for restaurants that fit a group without ever receiving anyone's individual budget cap or dietary need. The trust boundary returns only the matches that satisfy everyone, never who set which limit.</p>
+      </section>
+
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask QuietTable</h2>
-        <p>Ask how QuietTable picks a restaurant every friend can enjoy, try a demo match for your group, or ask how it keeps budgets and dietary needs private.</p>
-        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <p>Tap a question, or type your own.</p>
+        <p class="prompt-chips"><button type="button" class="chip" data-prompt="Find a restaurant for 4 friends, max $25 each, with one vegetarian. What matches?">4 friends, max $25, vegetarian</button> <button type="button" class="chip" data-prompt="How does QuietTable keep my budget private from the rest of the group?">How are budgets kept private?</button> <button type="button" class="chip" data-prompt="What is currently set in the sample group?">What is set in the sample group?</button></p>
+        <p class="assistant-note">All three tools are read-only: this assistant cannot book, pay, or change a group. Your messages go only to the AI provider you connect below.</p>
+        <p id="assistant-status" role="status">Try the match form above with no key. To use the assistant, connect Otari or paste an API key in the settings below.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
@@ -102,7 +109,19 @@
       </section>
     </main>
     <footer>
-      <p class="muted">QuietTable Assistant demo for the Cognizant Open Agentic Web Challenge (MVP Profile 0.2). The agent layer on this page is public in its GitHub repository; the QuietTable app itself runs on Lovable Cloud. This site cannot book a table, take a reservation, take payment, or change a real dinner group — those happen on the live QuietTable site.</p>
+      <p class="muted">QuietTable Assistant for the Cognizant Open Agentic Web Challenge. The agent layer on this page is public in its GitHub repository; the QuietTable app itself runs on Lovable Cloud. This site cannot book a table, take a reservation, take payment, or change a real dinner group — those happen on the live QuietTable site.</p>
     </footer>
+    <script>
+      document.querySelectorAll(".chip[data-prompt]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          const input = document.querySelector("#ns-input");
+          if (!input) return;
+          input.value = chip.dataset.prompt;
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.focus();
+          document.querySelector("#ns-send")?.click();
+        });
+      });
+    </script>
   </body>
 </html>

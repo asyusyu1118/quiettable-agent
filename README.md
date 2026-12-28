@@ -75,3 +75,25 @@ node <skill>/scripts/build_network.mjs quiettable.hocon --manifest agent-manifes
 `agent-manifest.json`, then the network name. Other agent sites that call this
 network get no `website_*` tools (the bridge shares none), so their assistant
 points visitors to this page instead.
+
+## Reuse this pattern: private constraints, public matches
+
+QuietTable is a small, copyable template for a privacy-preserving agentic
+website. The reusable idea is the trust boundary, not the restaurant data:
+
+1. **Keep private inputs private.** Each person sets a budget cap and dietary
+   needs. No tool returns who set which limit.
+2. **Publish read-only tools.** `agent-manifest.json` advertises three tools:
+   `get_quiettable_state` (public facts + sample state), `find_matches`
+   (aggregate constraints in, up to 3 matches out), and `explain_privacy`
+   (how the boundary works). An external travel or scheduling agent can call
+   `find_matches` and receive only restaurants that satisfy everyone.
+3. **Never widen a hard constraint.** If nothing fits, `find_matches` returns
+   an empty list with a reason instead of quietly relaxing a budget or a
+   dietary need.
+4. **No writes, no booking, no payment.** Every action is a read over sample
+   data, so there is nothing irreversible to confirm.
+
+To adapt it: replace the sample data in `demo.js`, keep the three-tool shape
+in `site-actions.js`, edit `quiettable.hocon`, rebuild the network file, and
+run the official conformance checker before publishing.

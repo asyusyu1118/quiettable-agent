@@ -278,7 +278,7 @@ class QuietTableTest {
       assert.ok(match.distance_miles <= 6, `${match.name} is ${match.distance_miles} mi away, over the 6-mile cap.`);
       assert.equal(match.demo, true, `${match.name} is not flagged as demo data.`);
     }
-    assert.match(matched.note, /DEMO data/);
+    assert.match(matched.note, /Sample data/);
 
     // Dietary needs are never dropped: vegan + halal at $25 leaves only Saffron Corner.
     const strict = await QuietTableTest.runAction(registry, MATCH_ACTION, {
@@ -287,7 +287,7 @@ class QuietTableTest {
       dietary: ["vegan", "halal"],
     });
     assert.equal(strict.ok, true);
-    assert.deepEqual(strict.matches.map((item) => item.name), ["Saffron Corner (demo)"]);
+    assert.deepEqual(strict.matches.map((item) => item.name), ["Saffron Corner"]);
 
     // The budget is never widened: halal at $15 fits nothing, so the list is empty.
     const none = await QuietTableTest.runAction(registry, MATCH_ACTION, {
@@ -297,7 +297,7 @@ class QuietTableTest {
     });
     assert.equal(none.ok, true);
     assert.deepEqual(none.matches, []);
-    assert.match(none.reason, /No demo restaurant fits/);
+    assert.match(none.reason, /No sample restaurant fits/);
 
     // Bad input is refused by the schema without changing anything.
     await assert.rejects(
@@ -365,7 +365,7 @@ class QuietTableTest {
     assert.equal(irreversible.size, 0, "This site should have no irreversible actions.");
     assert.deepEqual(Object.keys(AssistantMount.DIALOGS), []);
     assert.ok(!AssistantMount.GREETING.includes("TODO"), "GREETING in site.js is not filled in.");
-    assert.match(AssistantMount.GREETING, /fictional data only/);
+    assert.match(AssistantMount.GREETING, /Sample data here is fictional/);
   }
 }
 

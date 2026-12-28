@@ -14,7 +14,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "I can show you how QuietTable picks a restaurant every friend can enjoy, find a demo match for your group, and explain how it keeps budgets and dietary needs private. This demo uses fictional data only.";
+  static GREETING = "I can show you how QuietTable picks a restaurant every friend can enjoy, find a match for your group, and explain how it keeps budgets and dietary needs private. Sample data here is fictional.";
 
   /**
    * The confirmation dialog's words for each irreversible action. This site has
@@ -47,7 +47,7 @@ export class AssistantMount {
       const needsKey = !booted.engine.mockLLM
         && (!booted.engine.byokKey || booted.engine.byokKey === "demo");
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
+        ? "Try the match form above with no key. To use the assistant, connect Otari or paste an API key in the settings below."
         : "Assistant connected to this page.";
       if (!needsKey) {
         AssistantMount.greet();
@@ -55,7 +55,7 @@ export class AssistantMount {
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      status.textContent = "The assistant could not load. The match form above still works with no key.";
       console.error("Assistant startup failed", error);
       return null;
     }
