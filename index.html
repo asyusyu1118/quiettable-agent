@@ -40,7 +40,7 @@
       #demo-match-results { margin-top: 16px; }
       #demo-match-results ul { padding-left: 20px; }
       .chip { background: var(--qt-card); color: var(--qt-fg); border: 1px solid var(--qt-border); padding: 8px 14px; margin: 2px 0; }
-      .rest{transition:opacity .2s}.rest.dim{opacity:.32;filter:grayscale(.7)}.rest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0}
+      .rest{transition:opacity .2s}.rest.dim{opacity:.32;filter:grayscale(.7)}.match-layout{display:grid;grid-template-columns:320px 1fr;gap:20px;align-items:start}@media(max-width:820px){.match-layout{grid-template-columns:1fr}}.rest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0}
 .rest{border:1px solid var(--qt-border);border-radius:12px;padding:14px;background:#fff}
 .rest .name{font-weight:700;font-size:1.05em}
 .rest .meta{display:flex;justify-content:space-between;margin:6px 0;font-weight:600}
@@ -65,6 +65,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
       <section class="card" aria-labelledby="demo-match-heading">
         <h2 id="demo-match-heading">Try a match — no key needed</h2>
         <p class="muted">The same matching the assistant uses. Budgets are menu price per person before tax and tip. QuietTable matches up to 6 miles.</p>
+        <div class="match-layout"><div>
         <form id="demo-match-form">
           <label for="party_size">Party size</label>
           <input id="party_size" name="party_size" type="number" min="1" max="12" value="4" required>
@@ -81,13 +82,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
           <input id="max_distance_miles" name="max_distance_miles" type="number" min="1" max="6" step="0.5" value="6" required>
           <p><button type="submit">Find matches</button></p>
         </form>
-        <div id="demo-match-results" aria-live="polite"></div>
-      </section>
-
-      <section class="card" aria-labelledby="demo-outing-heading">
-        <h2 id="demo-outing-heading">Friday dinner with friends</h2>
-        <p>4 guests. Each guest sets a private budget cap and dietary needs; other guests never see who set which limit, only the restaurants that work for everyone.</p>
-        <h3>Sample restaurants</h3>
+        <div id="demo-match-results" aria-live="polite"></div></div><div><h3 style="margin-top:0">Sample restaurants</h3>
         <ul class="rest-grid">
           <li class="rest" data-price="18" data-distance="1.2" data-tags="vegetarian gluten-free"><span class="name">Maple Street Diner</span> <span class="muted">American</span><span class="meta"><span>$18 / person</span><span>1.2 mi</span></span><span class="tag">vegetarian</span><span class="tag">gluten-free</span></li>
           <li class="rest" data-price="22" data-distance="2.4" data-tags="vegetarian vegan halal"><span class="name">Saffron Corner</span> <span class="muted">Indian</span><span class="meta"><span>$22 / person</span><span>2.4 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span><span class="tag">halal</span></li>
@@ -96,6 +91,12 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
           <li class="rest" data-price="24" data-distance="2.0" data-tags="vegetarian"><span class="name">Nonna's Table</span> <span class="muted">Italian</span><span class="meta"><span>$24 / person</span><span>2.0 mi</span></span><span class="tag">vegetarian</span></li>
           <li class="rest" data-price="19" data-distance="4.5" data-tags="vegetarian vegan"><span class="name">Tofu House Lane</span> <span class="muted">Asian</span><span class="meta"><span>$19 / person</span><span>4.5 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span></li>
         </ul>
+        </div></div>
+      </section>
+
+      <section class="card" aria-labelledby="demo-outing-heading">
+        <h2 id="demo-outing-heading">Friday dinner with friends</h2>
+        <p>4 guests. Each guest sets a private budget cap and dietary needs; other guests never see who set which limit, only the restaurants that work for everyone.</p>
       </section>
 
       <section class="card" aria-labelledby="boundary-heading">
