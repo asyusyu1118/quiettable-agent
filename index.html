@@ -97,6 +97,13 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
       <section class="card" aria-labelledby="demo-outing-heading">
         <h2 id="demo-outing-heading">Friday dinner with friends</h2>
         <p>4 guests. Each guest sets a private budget cap and dietary needs; other guests never see who set which limit, only the restaurants that work for everyone.</p>
+        <div class="rest-grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+          <div class="rest"><strong>Guest A</strong><br>🔒 Budget cap hidden<br>🔒 Dietary needs hidden</div>
+          <div class="rest"><strong>Guest B</strong><br>🔒 Budget cap hidden<br>🔒 Dietary needs hidden</div>
+          <div class="rest"><strong>Guest C</strong><br>🔒 Budget cap hidden<br>🔒 Dietary needs hidden</div>
+          <div class="rest"><strong>Guest D</strong><br>🔒 Budget cap hidden<br>🔒 Dietary needs hidden</div>
+        </div>
+        <p class="muted">What comes back to everyone: only the restaurants that fit all four.</p>
       </section>
 
       <section class="card" aria-labelledby="boundary-heading">
@@ -117,7 +124,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
         <p class="prompt-chips"><button type="button" class="chip" data-prompt="Find a restaurant for 4 friends, max $25 each, with one vegetarian. What matches?">4 friends, max $25, vegetarian</button> <button type="button" class="chip" data-prompt="How does QuietTable keep my budget private from the rest of the group?">How are budgets kept private?</button> <button type="button" class="chip" data-prompt="What is currently set in the sample group?">What is set in the sample group?</button></p>
         <div id="chip-preview" hidden aria-live="polite"></div>
         <p class="assistant-note">All three tools are read-only: this assistant cannot book, pay, or change a group. Your messages go only to the AI provider you connect below.</p>
-        <p id="assistant-status" role="status">Try the match form above with no key. To use the assistant, connect Otari or paste an API key in the settings below.</p>
+        <p id="assistant-status" role="status">Tap a question chip for an instant no-key demo preview. To ask your own question, connect Otari or paste an API key in the settings below.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
           <div class="assistant-panels">
@@ -153,9 +160,9 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
           const status = document.querySelector("#assistant-status")?.textContent || "";
           if (/connect Otari or paste/i.test(status)) {
             const previews = {
-              "4 friends, max $25, vegetarian": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>find_matches(party_size=4, max_price_per_person=25, dietary=[vegetarian])</code><br>Answer: The Green Bowl ($15), Maple Street Diner ($18), and Saffron Corner ($22) match. Connect Otari below to ask the live assistant.",
-              "How are budgets kept private?": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>explain_privacy()</code><br>Answer: each guest sets a private cap and dietary needs; the group and external agents only ever see restaurants that satisfy everyone, never who set which limit.",
-              "What is set in the sample group?": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>get_quiettable_state()</code><br>Answer: Friday dinner, 4 guests, sample restaurants listed above. Individual caps and dietary needs are not included."
+              "4 friends, max $25, vegetarian": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>find_matches(party_size=4, max_price_per_person=25, dietary=[vegetarian])</code><br>Answer: The Green Bowl ($15), Maple Street Diner ($18), and Saffron Corner ($22) match. Connect Otari below to ask the live assistant.<details><summary>Raw tool result (JSON)</summary><pre>{\"matches\":[{\"name\":\"The Green Bowl\",\"price_per_person\":15},{\"name\":\"Maple Street Diner\",\"price_per_person\":18},{\"name\":\"Saffron Corner\",\"price_per_person\":22}]}</pre><span class=\"muted\">No budget-cap or dietary fields are returned.</span></details>",
+              "How are budgets kept private?": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>explain_privacy()</code><br>Answer: each guest sets a private cap and dietary needs; the group and external agents only ever see restaurants that satisfy everyone, never who set which limit.<details><summary>Raw tool result (JSON)</summary><pre>{\"shared\":\"matching restaurants only\",\"never_shared\":[\"individual budget caps\",\"who set which dietary need\"]}</pre></details>",
+              "What is set in the sample group?": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>get_quiettable_state()</code><br>Answer: Friday dinner, 4 guests, sample restaurants listed above. Individual caps and dietary needs are not included.<details><summary>Raw tool result (JSON)</summary><pre>{\"group\":\"Friday dinner\",\"guests\":4}</pre><span class=\"muted\">No per-guest fields exist in the response.</span></details>"
             };
             const box = document.querySelector("#chip-preview");
             if (box && previews[chip.textContent.trim()]) { box.innerHTML = previews[chip.textContent.trim()]; box.hidden = false; }
