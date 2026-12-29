@@ -40,7 +40,18 @@
       #demo-match-results { margin-top: 16px; }
       #demo-match-results ul { padding-left: 20px; }
       .chip { background: var(--qt-card); color: var(--qt-fg); border: 1px solid var(--qt-border); padding: 8px 14px; margin: 2px 0; }
-      footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 16px; }
+      .rest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0}
+.rest{border:1px solid var(--qt-border);border-radius:12px;padding:14px;background:#fff}
+.rest .name{font-weight:700;font-size:1.05em}
+.rest .meta{display:flex;justify-content:space-between;margin:6px 0;font-weight:600}
+.tag{display:inline-block;background:oklch(94% .03 160);border-radius:999px;padding:1px 9px;margin:2px 2px 0 0;font-size:13px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin:16px 0}
+.flow .box{border:1.5px solid var(--qt-border);border-radius:12px;padding:14px;background:#fff}
+.flow .wall{border-color:var(--qt-plum);background:oklch(95% .02 295)}
+.flow .arrow{align-self:center;font-size:1.4em;color:var(--qt-muted)}
+@media(max-width:720px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+#chip-preview{border:1px dashed var(--qt-plum);border-radius:12px;padding:14px;margin:12px 0;background:#fff}
+footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 16px; }
     </style>
   </head>
   <body>
@@ -51,20 +62,6 @@
       <p class="muted">Sample data on this page is fictional, so you can try the flow safely. Nothing you type is stored or sent anywhere except to the AI provider you choose for the assistant.</p>
     </header>
     <main>
-      <section class="card" aria-labelledby="demo-outing-heading">
-        <h2 id="demo-outing-heading">Friday dinner with friends</h2>
-        <p>4 guests. Each guest sets a private budget cap and dietary needs; other guests never see who set which limit, only the restaurants that work for everyone.</p>
-        <h3>Sample restaurants</h3>
-        <ul>
-          <li>Maple Street Diner — American, $18 per person, vegetarian, gluten-free, 1.2 mi</li>
-          <li>Saffron Corner — Indian, $22 per person, vegetarian, vegan, halal, 2.4 mi</li>
-          <li>The Green Bowl — Salad / bowls, $15 per person, vegetarian, vegan, gluten-free, 0.8 mi</li>
-          <li>Harbor &amp; Rye — Seafood, $32 per person, gluten-free, 3.1 mi</li>
-          <li>Nonna's Table — Italian, $24 per person, vegetarian, 2.0 mi</li>
-          <li>Tofu House Lane — Asian, $19 per person, vegetarian, vegan, 4.5 mi</li>
-        </ul>
-      </section>
-
       <section class="card" aria-labelledby="demo-match-heading">
         <h2 id="demo-match-heading">Try a match — no key needed</h2>
         <p class="muted">The same matching the assistant uses. Budgets are menu price per person before tax and tip. QuietTable matches up to 6 miles.</p>
@@ -87,15 +84,37 @@
         <div id="demo-match-results" aria-live="polite"></div>
       </section>
 
+      <section class="card" aria-labelledby="demo-outing-heading">
+        <h2 id="demo-outing-heading">Friday dinner with friends</h2>
+        <p>4 guests. Each guest sets a private budget cap and dietary needs; other guests never see who set which limit, only the restaurants that work for everyone.</p>
+        <h3>Sample restaurants</h3>
+        <ul class="rest-grid">
+          <li class="rest"><span class="name">Maple Street Diner</span> <span class="muted">American</span><span class="meta"><span>$18 / person</span><span>1.2 mi</span></span><span class="tag">vegetarian</span><span class="tag">gluten-free</span></li>
+          <li class="rest"><span class="name">Saffron Corner</span> <span class="muted">Indian</span><span class="meta"><span>$22 / person</span><span>2.4 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span><span class="tag">halal</span></li>
+          <li class="rest"><span class="name">The Green Bowl</span> <span class="muted">Salad / bowls</span><span class="meta"><span>$15 / person</span><span>0.8 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span><span class="tag">gluten-free</span></li>
+          <li class="rest"><span class="name">Harbor &amp; Rye</span> <span class="muted">Seafood</span><span class="meta"><span>$32 / person</span><span>3.1 mi</span></span><span class="tag">gluten-free</span></li>
+          <li class="rest"><span class="name">Nonna's Table</span> <span class="muted">Italian</span><span class="meta"><span>$24 / person</span><span>2.0 mi</span></span><span class="tag">vegetarian</span></li>
+          <li class="rest"><span class="name">Tofu House Lane</span> <span class="muted">Asian</span><span class="meta"><span>$19 / person</span><span>4.5 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span></li>
+        </ul>
+      </section>
+
       <section class="card" aria-labelledby="boundary-heading">
         <h2 id="boundary-heading">Private by design, callable by other agents</h2>
         <p>QuietTable publishes an <a href="agent-manifest.json">agent manifest</a> with three read-only tools (<code>get_quiettable_state</code>, <code>find_matches</code>, <code>explain_privacy</code>), so an external travel or scheduling agent can ask for restaurants that fit a group without ever receiving anyone's individual budget cap or dietary need. The trust boundary returns only the matches that satisfy everyone, never who set which limit.</p>
+        <div class="flow" role="img" aria-label="Each guest's private budget and dietary needs stay behind a trust boundary; external agents receive only matching restaurants.">
+          <div class="box"><strong>🔒 Each guest, privately</strong><br>Budget cap · dietary needs · vetoes<br><span class="muted">Never shown to the group</span></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="box wall"><strong>Trust boundary</strong><br><code>find_matches</code> aggregates constraints on the inside</div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="box"><strong>External agents get</strong><br>Only restaurants that work for everyone<br><span class="muted">No individual caps or needs</span></div>
+        </div>
       </section>
 
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask QuietTable</h2>
         <p>Tap a question, or type your own.</p>
         <p class="prompt-chips"><button type="button" class="chip" data-prompt="Find a restaurant for 4 friends, max $25 each, with one vegetarian. What matches?">4 friends, max $25, vegetarian</button> <button type="button" class="chip" data-prompt="How does QuietTable keep my budget private from the rest of the group?">How are budgets kept private?</button> <button type="button" class="chip" data-prompt="What is currently set in the sample group?">What is set in the sample group?</button></p>
+        <div id="chip-preview" hidden aria-live="polite"></div>
         <p class="assistant-note">All three tools are read-only: this assistant cannot book, pay, or change a group. Your messages go only to the AI provider you connect below.</p>
         <p id="assistant-status" role="status">Try the match form above with no key. To use the assistant, connect Otari or paste an API key in the settings below.</p>
         <div id="agent-app">
@@ -116,6 +135,17 @@
         chip.addEventListener("click", () => {
           const input = document.querySelector("#ns-input");
           if (!input) return;
+          const status = document.querySelector("#assistant-status")?.textContent || "";
+          if (/connect Otari or paste/i.test(status)) {
+            const previews = {
+              "4 friends, max $25, vegetarian": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>find_matches(party_size=4, max_price_per_person=25, dietary=[vegetarian])</code><br>Answer: The Green Bowl ($15), Maple Street Diner ($18), and Saffron Corner ($22) match. Connect Otari below to ask the live assistant.",
+              "How are budgets kept private?": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>explain_privacy()</code><br>Answer: each guest sets a private cap and dietary needs; the group and external agents only ever see restaurants that satisfy everyone, never who set which limit.",
+              "What is set in the sample group?": "<strong>Demo preview (no key connected)</strong><br>Tool call: <code>get_quiettable_state()</code><br>Answer: Friday dinner, 4 guests, sample restaurants listed above. Individual caps and dietary needs are not included."
+            };
+            const box = document.querySelector("#chip-preview");
+            if (box && previews[chip.textContent.trim()]) { box.innerHTML = previews[chip.textContent.trim()]; box.hidden = false; }
+            return;
+          }
           input.value = chip.dataset.prompt;
           input.dispatchEvent(new Event("input", { bubbles: true }));
           input.focus();
