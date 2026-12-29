@@ -40,7 +40,7 @@
       #demo-match-results { margin-top: 16px; }
       #demo-match-results ul { padding-left: 20px; }
       .chip { background: var(--qt-card); color: var(--qt-fg); border: 1px solid var(--qt-border); padding: 8px 14px; margin: 2px 0; }
-      .rest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0}
+      .rest{transition:opacity .2s}.rest.dim{opacity:.32;filter:grayscale(.7)}.rest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;list-style:none;padding:0}
 .rest{border:1px solid var(--qt-border);border-radius:12px;padding:14px;background:#fff}
 .rest .name{font-weight:700;font-size:1.05em}
 .rest .meta{display:flex;justify-content:space-between;margin:6px 0;font-weight:600}
@@ -89,12 +89,12 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
         <p>4 guests. Each guest sets a private budget cap and dietary needs; other guests never see who set which limit, only the restaurants that work for everyone.</p>
         <h3>Sample restaurants</h3>
         <ul class="rest-grid">
-          <li class="rest"><span class="name">Maple Street Diner</span> <span class="muted">American</span><span class="meta"><span>$18 / person</span><span>1.2 mi</span></span><span class="tag">vegetarian</span><span class="tag">gluten-free</span></li>
-          <li class="rest"><span class="name">Saffron Corner</span> <span class="muted">Indian</span><span class="meta"><span>$22 / person</span><span>2.4 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span><span class="tag">halal</span></li>
-          <li class="rest"><span class="name">The Green Bowl</span> <span class="muted">Salad / bowls</span><span class="meta"><span>$15 / person</span><span>0.8 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span><span class="tag">gluten-free</span></li>
-          <li class="rest"><span class="name">Harbor &amp; Rye</span> <span class="muted">Seafood</span><span class="meta"><span>$32 / person</span><span>3.1 mi</span></span><span class="tag">gluten-free</span></li>
-          <li class="rest"><span class="name">Nonna's Table</span> <span class="muted">Italian</span><span class="meta"><span>$24 / person</span><span>2.0 mi</span></span><span class="tag">vegetarian</span></li>
-          <li class="rest"><span class="name">Tofu House Lane</span> <span class="muted">Asian</span><span class="meta"><span>$19 / person</span><span>4.5 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span></li>
+          <li class="rest" data-price="18" data-distance="1.2" data-tags="vegetarian gluten-free"><span class="name">Maple Street Diner</span> <span class="muted">American</span><span class="meta"><span>$18 / person</span><span>1.2 mi</span></span><span class="tag">vegetarian</span><span class="tag">gluten-free</span></li>
+          <li class="rest" data-price="22" data-distance="2.4" data-tags="vegetarian vegan halal"><span class="name">Saffron Corner</span> <span class="muted">Indian</span><span class="meta"><span>$22 / person</span><span>2.4 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span><span class="tag">halal</span></li>
+          <li class="rest" data-price="15" data-distance="0.8" data-tags="vegetarian vegan gluten-free"><span class="name">The Green Bowl</span> <span class="muted">Salad / bowls</span><span class="meta"><span>$15 / person</span><span>0.8 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span><span class="tag">gluten-free</span></li>
+          <li class="rest" data-price="32" data-distance="3.1" data-tags="gluten-free"><span class="name">Harbor &amp; Rye</span> <span class="muted">Seafood</span><span class="meta"><span>$32 / person</span><span>3.1 mi</span></span><span class="tag">gluten-free</span></li>
+          <li class="rest" data-price="24" data-distance="2.0" data-tags="vegetarian"><span class="name">Nonna's Table</span> <span class="muted">Italian</span><span class="meta"><span>$24 / person</span><span>2.0 mi</span></span><span class="tag">vegetarian</span></li>
+          <li class="rest" data-price="19" data-distance="4.5" data-tags="vegetarian vegan"><span class="name">Tofu House Lane</span> <span class="muted">Asian</span><span class="meta"><span>$19 / person</span><span>4.5 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span></li>
         </ul>
       </section>
 
@@ -131,6 +131,20 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
       <p class="muted">QuietTable Assistant for the Cognizant Open Agentic Web Challenge. The agent layer on this page is public in its <a href="https://github.com/asyusyu1118/quiettable-agent">GitHub repository</a>; the QuietTable app itself runs on Lovable Cloud. This site cannot book a table, take a reservation, take payment, or change a real dinner group. Creating and editing real dinner groups happens on the <a href="https://quiettable-stl.lovable.app/">live QuietTable site</a>.</p>
     </footer>
     <script>
+      const matchForm = document.querySelector("#demo-match-form");
+      function refreshCards() {
+        if (!matchForm) return;
+        const cap = +matchForm.querySelector("#max_price_per_person").value || 999;
+        const dist = +matchForm.querySelector("#max_distance_miles").value || 6;
+        const needs = [...matchForm.querySelectorAll('input[name="dietary"]:checked')].map((c) => c.value);
+        document.querySelectorAll(".rest").forEach((card) => {
+          const ok = +card.dataset.price <= cap && +card.dataset.distance <= dist &&
+            needs.every((n) => card.dataset.tags.split(" ").includes(n));
+          card.classList.toggle("dim", !ok);
+        });
+      }
+      matchForm?.addEventListener("input", refreshCards);
+      refreshCards();
       document.querySelectorAll(".chip[data-prompt]").forEach((chip) => {
         chip.addEventListener("click", () => {
           const input = document.querySelector("#ns-input");
