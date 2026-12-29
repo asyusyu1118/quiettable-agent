@@ -82,7 +82,7 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
           <input id="max_distance_miles" name="max_distance_miles" type="number" min="1" max="6" step="0.5" value="6" required>
           <p><button type="submit">Find matches</button></p>
         </form>
-        <div id="demo-match-results" aria-live="polite"></div></div><div><h3 style="margin-top:0">Sample restaurants</h3>
+        <div id="demo-match-results" aria-live="polite"></div></div><div><h3 style="margin-top:0">Sample restaurants</h3><p id="match-counter" aria-live="polite" style="font-weight:700"></p>
         <ul class="rest-grid">
           <li class="rest" data-price="18" data-distance="1.2" data-tags="vegetarian gluten-free"><span class="name">Maple Street Diner</span> <span class="muted">American</span><span class="meta"><span>$18 / person</span><span>1.2 mi</span></span><span class="tag">vegetarian</span><span class="tag">gluten-free</span></li>
           <li class="rest" data-price="22" data-distance="2.4" data-tags="vegetarian vegan halal"><span class="name">Saffron Corner</span> <span class="muted">Indian</span><span class="meta"><span>$22 / person</span><span>2.4 mi</span></span><span class="tag">vegetarian</span><span class="tag">vegan</span><span class="tag">halal</span></li>
@@ -150,6 +150,8 @@ footer { margin-top: 48px; border-top: 1px solid var(--qt-border); padding-top: 
             needs.every((n) => card.dataset.tags.split(" ").includes(n));
           card.classList.toggle("dim", !ok);
         });
+        const n=[...document.querySelectorAll(".rest")].filter(c=>!c.classList.contains("dim")).length;
+        const mc=document.querySelector("#match-counter"); if(mc) mc.textContent=`Matching: ${n} of 6 restaurants`;
       }
       matchForm?.addEventListener("input", refreshCards);
       refreshCards();
